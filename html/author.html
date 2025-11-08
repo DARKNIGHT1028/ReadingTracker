@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>BookTracker - Author Profile</title>
+    <link rel="stylesheet" href="../CSS/MainPage.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-container">
+        <div class="brand">
+          <h1><i class="fas fa-book"></i> BookTracker</h1>
+          <p class="subtitle">
+            Discover books by author and track your reading journey
+          </p>
+        </div>
+        <nav class="nav">
+          <a href="index.html" class="nav-link" data-section="search">
+            <i class="fas fa-search"></i> Search
+          </a>
+          <a href="library.html" class="nav-link" data-section="library">
+            <i class="fas fa-bookmark"></i> My Library
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Author Profile Section -->
+      <section id="author-section" class="content-section active">
+        <div class="author-container">
+          <!-- Back Button -->
+          <div class="back-button-container">
+            <a href="index.html" class="back-button">
+              <i class="fas fa-arrow-left"></i>
+              <span>Back to Search</span>
+            </a>
+          </div>
+
+          <!-- Loading State -->
+          <div id="author-loading" class="loading">
+            <i class="fas fa-spinner fa-spin"></i> Loading author information...
+          </div>
+
+          <!-- Author Profile Content -->
+          <div id="author-content" class="author-content hidden">
+            <!-- Author Header -->
+            <div class="author-header">
+              <div class="author-photo-large">
+                <img id="author-photo-img" src="" alt="Author Photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div id="author-photo-placeholder" class="no-photo-large">
+                  <i class="fas fa-user"></i>
+                </div>
+              </div>
+              <div class="author-header-info">
+                <h1 id="author-name" class="author-name-large"></h1>
+                <div class="author-meta">
+                  <span id="author-years" class="author-years-large"></span>
+                  <span class="author-separator">•</span>
+                  <span id="author-works-count" class="author-works-count"></span>
+                </div>
+                <button id="follow-author-btn" class="follow-btn">
+                  <i class="fas fa-user-plus"></i>
+                  <span>Follow</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Author Biography -->
+            <div class="author-biography-section">
+              <h2><i class="fas fa-book-open"></i> Biography</h2>
+              <div id="author-biography" class="author-biography">
+                <p class="loading-text">Loading biography...</p>
+              </div>
+            </div>
+
+            <!-- Author Books -->
+            <div class="author-books-section">
+              <div class="section-header">
+                <h2><i class="fas fa-books"></i> Books by <span id="author-name-books"></span></h2>
+                <span id="books-count" class="result-count"></span>
+              </div>
+              <div id="author-books-grid" class="books-grid"></div>
+            </div>
+          </div>
+
+          <!-- Error State -->
+          <div id="author-error" class="error-message hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Error</h3>
+            <p>Unable to load author information. Please try again.</p>
+            <button onclick="window.location.href='index.html'" class="action-btn primary">
+              <i class="fas fa-arrow-left"></i> Back to Search
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Book Modal -->
+    <div id="book-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Book Details</h3>
+          <button class="close-btn" id="close-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="modal-book-info"></div>
+          <div class="book-actions">
+            <button id="add-to-library" class="action-btn primary">
+              <i class="fas fa-plus"></i> Add to Library
+            </button>
+            <button id="mark-read" class="action-btn secondary hidden">
+              <i class="fas fa-check"></i> Mark as Read
+            </button>
+            <button id="mark-unread" class="action-btn secondary hidden">
+              <i class="fas fa-bookmark"></i> Mark as Unread
+            </button>
+            <button id="toggle-favourite" class="action-btn favourite hidden">
+              <i class="far fa-heart"></i> Add to Favourites
+            </button>
+          </div>
+          <div class="book-summary-section">
+            <label for="book-summary">Book Summary:</label>
+            <textarea id="book-summary" placeholder="Add your thoughts about this book..."></textarea>
+            <button id="save-summary" class="action-btn secondary">
+              <i class="fas fa-save"></i> Save Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../Javascript/common.js"></script>
+    <script src="../Javascript/author.js"></script>
+  </body>
+</html>
+
